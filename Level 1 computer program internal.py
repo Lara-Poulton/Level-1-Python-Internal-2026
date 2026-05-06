@@ -1,6 +1,8 @@
 '''Level 1 computer program internal - quiz on how Mount Maunganui came to be. Lara Poulton'''
 
 score = 100
+
+# quiz answers and questions
 answers = {1:"a", 2:"d", 3:"a", 4:"b", 5:"c", 6:"d", 7:"a", 8:"b", 9:"b", 10:"c"}
 quiz = {1:"1. What name does Mauao (Mount Maunganui) have in the beginning?\n"
         "a) He had no name (refered to as 'nameless one'/similar)\n"
@@ -56,17 +58,29 @@ quiz = {1:"1. What name does Mauao (Mount Maunganui) have in the beginning?\n"
 accepted = ["a", "b", "c", "d"]
 
 print("Please answer all questions with the letter to the left of your answer (e.g 'a')\n")
+
+# prints each question and asks for input (answer)
 for key, value in quiz.items():
-        for value in quiz.values():
-                for answ in answers:
-                        print(value)
-                        answer = input("").lower().strip()
-                        if answer not in accepted:
-                                print("Sorry, that is not a valid answer. Please try again")
-                                answer = input("").lower().strip()
+        print(value)
+        answer = input("Answer: ").lower().strip()
 
-                        ans = quiz[value]
-                        if answer != answers:
-                                print("Sorry, you are incorrect")
-                                score -= 10
+        # checks if input is valid
+        if answer not in accepted:
+                print("Sorry, that is not a valid answer. Please try again")
+                answer = input("Answer: ").lower().strip()
+                
+        # checks if input is correct and prints corrresponding message
+        ans = answers.get(key)
+        if answer != ans:
+                print("Sorry, you are incorrect\n")
+                score -= 10
+        else:
+                print("Good job, you got it correct!\n")
 
+# checks score and prints corresponding message
+if score <= 50:
+        print(f"Good job for giving it a go. You got {score}%")
+elif score <=80:
+        print(f"You did well! You got {score}%")
+else:
+        print(f"You're an expert! You got {score}%!")
