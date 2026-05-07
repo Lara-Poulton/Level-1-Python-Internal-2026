@@ -1,4 +1,4 @@
-'''Level 1 computer program internal - quiz on how Mount Maunganui came to be. Lara Poulton'''
+'''Level 1 computer program internal - quiz on how Mount Maunganui/Mauao came to be. Lara Poulton'''
 
 score = 100
 
@@ -60,27 +60,27 @@ accepted = ["a", "b", "c", "d"]
 print("Please answer all questions with the letter to the left of your answer (e.g 'a')\n")
 
 # prints each question and asks for input (answer)
-for key, value in quiz.items():
-        print(value)
+for question_number, question in quiz.items():
+        print(question)
         answer = input("Answer: ").lower().strip()
 
-        # checks if input is valid
+        # checks if input is valid (takes input once if not valid)
         if answer not in accepted:
                 print("Sorry, that is not a valid answer. Please try again")
                 answer = input("Answer: ").lower().strip()
                 
         # checks if input is correct and prints corrresponding message
-        ans = answers.get(key)
+        ans = answers.get(question_number)
         if answer != ans:
                 print("Sorry, you are incorrect\n")
-                score -= 10
+                score -= 100/len(quiz)
         else:
                 print("Good job, you got it correct!\n")
 
 # checks score and prints corresponding message
 if score <= 50:
-        print(f"Good job for giving it a go. You got {score}%")
+        print(f"Good job for giving it a go. You got {round(score)}%")
 elif score <=80:
-        print(f"You did well! You got {score}%")
+        print(f"You did well! You got {round(score)}%")
 else:
-        print(f"You're an expert! You got {score}%!")
+        print(f"You're an expert! You got {round(score)}%!")
