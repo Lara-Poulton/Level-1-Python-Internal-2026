@@ -2,7 +2,7 @@
 
 score = 100
 
-# quiz answers and questions
+# Quiz answers and questions
 answers = {1:"a", 2:"d", 3:"a", 4:"b", 5:"c", 6:"d", 7:"a", 8:"b", 9:"b", 10:"c"}
 quiz = {1:"1. What name does Mauao (Mount Maunganui) have in the beginning?\n"
         "a) He had no name (refered to as 'nameless one'/similar)\n"
@@ -59,17 +59,17 @@ accepted = ["a", "b", "c", "d"]
 
 print("Please answer all questions with the letter to the left of your answer (e.g 'a')\n")
 
-# prints each question and asks for input (answer)
+# Prints each question and asks for input (answer)
 for question_number, question in quiz.items():
         print(question)
         answer = input("Answer: ").lower().strip()
 
-        # checks if input is valid (takes input once if not valid)
+        # Checks if input is valid (takes input once if not valid)
         if answer not in accepted:
                 print("Sorry, that is not a valid answer. Please try again")
                 answer = input("Answer: ").lower().strip()
                 
-        # checks if input is correct and prints corrresponding message
+        # Checks if input is correct and prints corrresponding message
         ans = answers.get(question_number)
         if answer != ans:
                 print("Sorry, you are incorrect\n")
@@ -77,10 +77,10 @@ for question_number, question in quiz.items():
         else:
                 print("Good job, you got it correct!\n")
 
-# checks score and prints corresponding message
+# Checks score and prints corresponding message
 if score <= 50:
         print(f"Good job for giving it a go. You got {round(score)}%")
-elif score <=80:
+elif score <= 80:
         print(f"You did well! You got {round(score)}%")
 else:
         print(f"You're an expert! You got {round(score)}%!")
